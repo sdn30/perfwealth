@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perfection Real Estate Wealth Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; line-height: 1.7; }
+  .page { max-width: 680px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(160deg, #042C53 0%, #185FA5 100%);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(55,138,221,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -30px; left: -30px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(55,138,221,0.12);
+  }
+  .logo-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 2rem; }
+  .logo-mark { width: 36px; height: 36px; background: #378ADD; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .logo-mark span { color: #fff; font-size: 14px; font-weight: 500; }
+  .logo-name { color: #B5D4F4; font-size: 13px; letter-spacing: 0.04em; }
+  .badge {
+    display: inline-block;
+    background: rgba(55,138,221,0.25); color: #B5D4F4;
+    font-size: 11px; letter-spacing: 0.08em;
+    padding: 5px 14px; border-radius: 20px;
+    border: 0.5px solid rgba(181,212,244,0.3);
+    margin-bottom: 1.2rem; text-transform: uppercase;
+  }
+  .hero h1 { font-size: 28px; font-weight: 500; color: #fff; line-height: 1.3; margin-bottom: 1rem; }
+  .hero h1 em { font-style: normal; color: #85B7EB; }
+  .hero p { color: #B5D4F4; font-size: 15px; line-height: 1.7; max-width: 480px; margin: 0 auto 1.8rem; }
+  .hero-stats { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 0.5px solid rgba(181,212,244,0.2); }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: #fff; }
+  .stat-label { font-size: 11px; color: #85B7EB; margin-top: 2px; letter-spacing: 0.04em; }
+
+  .cta-btn {
+    display: inline-block; background: #378ADD; color: #fff;
+    font-size: 15px; font-weight: 500; padding: 13px 32px;
+    border-radius: 8px; border: none; cursor: pointer;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .cta-btn:hover { background: #185FA5; }
+
+  .section { padding: 2.5rem 2rem; }
+  .section-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #185FA5; font-weight: 500; margin-bottom: 0.6rem; }
+  .section h2 { font-size: 22px; font-weight: 500; color: #111; margin-bottom: 0.6rem; line-height: 1.3; }
+  .section .sub { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 1.8rem; }
+
+  .problems { background: #f5f5f7; }
+  .prob-list { list-style: none; display: grid; gap: 10px; }
+  .prob-item { display: flex; align-items: flex-start; gap: 12px; background: #fff; border: 0.5px solid #e0e0e0; border-radius: 10px; padding: 14px 16px; }
+  .prob-icon { width: 28px; height: 28px; flex-shrink: 0; background: #FCEBEB; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .prob-icon svg { width: 14px; height: 14px; }
+  .prob-text { font-size: 14px; color: #111; line-height: 1.5; }
+  .prob-text strong { font-weight: 500; display: block; margin-bottom: 2px; }
+  .prob-text span { font-size: 13px; color: #666; }
+
+  .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .benefit-card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 10px; padding: 16px; }
+  .benefit-icon { width: 32px; height: 32px; background: #E6F1FB; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .benefit-card h3 { font-size: 14px; font-weight: 500; color: #111; margin-bottom: 4px; }
+  .benefit-card p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  .founder { background: #042C53; padding: 2.5rem 2rem; }
+  .founder-inner { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .founder-avatar { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background: #185FA5; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 500; color: #fff; border: 2px solid #378ADD; }
+  .founder-text .role { font-size: 11px; letter-spacing: 0.08em; color: #85B7EB; text-transform: uppercase; margin-bottom: 6px; }
+  .founder-text h3 { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .founder-text p { font-size: 14px; color: #B5D4F4; line-height: 1.7; }
+  .timeline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+  .tl-chip { background: rgba(55,138,221,0.2); border: 0.5px solid rgba(133,183,235,0.3); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: #B5D4F4; }
+
+  .steps { background: #f5f5f7; }
+  .steps-list { display: flex; flex-direction: column; }
+  .step-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; }
+  .step-item:not(:last-child) { border-bottom: 0.5px solid #e0e0e0; }
+  .step-num { width: 32px; height: 32px; flex-shrink: 0; background: #378ADD; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #fff; }
+  .step-content h4 { font-size: 15px; font-weight: 500; color: #111; margin-bottom: 3px; }
+  .step-content p { font-size: 13px; color: #666; line-height: 1.5; }
+
+  .form-section { padding: 2.5rem 2rem; }
+  .form-section h2 { font-size: 22px; font-weight: 500; color: #111; margin-bottom: 0.5rem; }
+  .form-section .sub { font-size: 15px; color: #555; margin-bottom: 1.5rem; line-height: 1.6; }
+  .form-card { background: #fff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; color: #555; margin-bottom: 5px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 10px 12px; font-size: 14px;
+    border-radius: 8px; border: 0.5px solid #ccc;
+    background: #f9f9f9; color: #111;
+    font-family: inherit; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: #378ADD; box-shadow: 0 0 0 3px rgba(55,138,221,0.12); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-divider { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #aaa; margin: 1.2rem 0 1rem; padding-bottom: 8px; border-bottom: 0.5px solid #e0e0e0; }
+  .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 1.2rem 0; padding: 12px; background: #f5f5f7; border-radius: 8px; }
+  .consent-row input[type=checkbox] { flex-shrink: 0; margin-top: 2px; accent-color: #378ADD; }
+  .consent-row label { font-size: 13px; color: #666; line-height: 1.5; }
+  .submit-btn { width: 100%; background: #185FA5; color: #fff; font-size: 15px; font-weight: 500; padding: 13px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+  .submit-btn:hover { background: #042C53; }
+  .microcopy { text-align: center; font-size: 12px; color: #aaa; margin-top: 10px; line-height: 1.5; }
+
+  .wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #22c55e; color: #fff; font-size: 15px; font-weight: 500; padding: 13px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; text-decoration: none; margin-top: 1rem; transition: background 0.15s; }
+  .wa-btn:hover { background: #16a34a; }
+  .wa-icon { width: 20px; height: 20px; }
+
+  .success-box { display: none; text-align: center; padding: 2rem; background: #f0fdf4; border: 0.5px solid #86efac; border-radius: 12px; margin-top: 1rem; }
+  .success-box h3 { font-size: 18px; font-weight: 500; color: #166534; margin-bottom: 8px; }
+  .success-box p { font-size: 14px; color: #555; }
+
+  .footer { background: #042C53; padding: 1.5rem 2rem; text-align: center; }
+  .footer p { font-size: 13px; color: #85B7EB; line-height: 1.6; }
+  .footer a { color: #B5D4F4; text-decoration: none; }
+
+  @media (max-width: 480px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .founder-inner { flex-direction: column; }
+    .hero h1 { font-size: 22px; }
+    .hero-stats { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-bar">
+      <div class="logo-mark"><span>P</span></div>
+      <span class="logo-name">Perfection Real Estate Group</span>
+    </div>
+    <div class="badge">Wealth Club Membership</div>
+    <h1>Build Enduring Wealth<br>Through <em>Real Estate</em></h1>
+    <p>A structured community for people ready to grow wealth with clarity, discipline, and the right guidance — starting from where you are today.</p>
+    <a href="#register" class="cta-btn">Register Your Interest</a>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Plots Acquired</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Global Markets</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <div class="section problems">
+    <div class="section-label">The problem</div>
+    <h2>Why most people never build real estate wealth</h2>
+    <p class="sub">The barriers are real — but they are solvable with the right structure.</p>
+    <ul class="prob-list">
+      <li class="prob-item">
+        <div class="prob-icon">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#A32D2D" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prob-text">
+          <strong>No structure or clear pathway</strong>
+          <span>Most people start without a plan, and end up going in circles.</span>
+        </div>
+      </li>
+      <li class="prob-item">
+        <div class="prob-icon">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#A32D2D" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prob-text">
+          <strong>Fear of making wrong decisions</strong>
+          <span>Without guidance, every step feels like a risk.</span>
+        </div>
+      </li>
+      <li class="prob-item">
+        <div class="prob-icon">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#A32D2D" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prob-text">
+          <strong>Poor access to credible opportunities</strong>
+          <span>Finding legitimate, curated deals is harder than it should be.</span>
+        </div>
+      </li>
+      <li class="prob-item">
+        <div class="prob-icon">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#A32D2D" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="prob-text">
+          <strong>No support or accountability</strong>
+          <span>Building wealth alone is slow. Community accelerates everything.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="section">
+    <div class="section-label">What you get</div>
+    <h2>Everything the Wealth Club provides</h2>
+    <p class="sub">A structured, community-powered pathway to real estate wealth.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#185FA5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Structured pathway</h3>
+        <p>A clear roadmap — not guesswork — based on your income and goals.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="3" stroke="#185FA5" stroke-width="1.5"/><circle cx="11" cy="10" r="3" stroke="#185FA5" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Community of builders</h3>
+        <p>Surround yourself with like-minded, wealth-focused individuals.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="2" stroke="#185FA5" stroke-width="1.5"/><path d="M5 4V3a3 3 0 016 0v1" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Curated opportunities</h3>
+        <p>Land banking, housing projects, Dubai market, and more — by eligibility.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v4l3 2" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="6" stroke="#185FA5" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Mentorship & learning</h3>
+        <p>Investor support, resources, and optional Ambassadorship certification.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOUNDER -->
+  <div class="founder">
+    <div class="founder-inner">
+      <div class="founder-avatar">NA</div>
+      <div class="founder-text">
+        <div class="role">Founder & Wealth Coach</div>
+        <h3>Dr. Niyi Adeleye</h3>
+        <p>Real Estate Developer, Project Manager, and Wealth Coach with over 18 years building real estate systems across Nigeria and global markets. The Wealth Club is built on real experience — land, housing, investors, and long-term thinking.</p>
+        <div class="timeline">
+          <span class="tl-chip">2006 — Started as Realtor</span>
+          <span class="tl-chip">2010 — Founded Perfection Assets</span>
+          <span class="tl-chip">2012 — Launched Investment Club</span>
+          <span class="tl-chip">2016 — Perfection Estate</span>
+          <span class="tl-chip">2020 — Mass Housing Scheme</span>
+          <span class="tl-chip">2022 — Dubai Market Entry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="section steps">
+    <div class="section-label">How it works</div>
+    <h2>Join in 3 simple steps</h2>
+    <p class="sub">No complex process. Start today.</p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Fill the registration form</h4>
+          <p>Tell us your goals and location. Takes under 2 minutes.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Join the WhatsApp community instantly</h4>
+          <p>You'll get a direct link right after submitting your details.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Get guided on your best pathway</h4>
+          <p>Based on your goals and capacity, we'll show you the right next step.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-section" id="register">
+    <div class="section-label">Register now</div>
+    <h2>Start your real estate wealth journey</h2>
+    <p class="sub">Fill the form below and join the Wealth Club community instantly.</p>
+    <div class="form-card">
+      <div id="the-form">
+        <div class="form-divider">Personal details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full name *</label>
+            <input type="text" id="f-name" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Phone number *</label>
+            <input type="tel" id="f-phone" placeholder="+234..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address *</label>
+          <input type="email" id="f-email" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Location (city & country) *</label>
+          <input type="text" id="f-location" placeholder="e.g. Lagos, Nigeria" />
+        </div>
+        <div class="form-divider">Your real estate goals</div>
+        <div class="form-group">
+          <label>Primary goal</label>
+          <select id="f-goal">
+            <option value="">Select your goal...</option>
+            <option>Build wealth through real estate investing</option>
+            <option>Own property / home ownership pathway</option>
+            <option>Land banking / long-term value growth</option>
+            <option>Earn rental income / short-let income</option>
+            <option>Learn & grow into high net-worth through real estate</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Are you already a Wealth Club member?</label>
+          <select id="f-member">
+            <option value="">Select...</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How did you hear about us?</label>
+          <select id="f-source">
+            <option value="">Select...</option>
+            <option>Referral</option>
+            <option>WhatsApp</option>
+            <option>Instagram / Facebook / TikTok / X</option>
+            <option>Event / Webinar</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="consent-row">
+          <input type="checkbox" id="f-consent" />
+          <label for="f-consent">I agree to be contacted by Perfection Real Estate Group via WhatsApp, email, or phone.</label>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Submit & Continue</button>
+        <p class="microcopy">Once you submit, you'll be able to join our WhatsApp community instantly.</p>
+      </div>
+
+      <div class="success-box" id="success-box">
+        <h3>You're in!</h3>
+        <p>Thank you for registering. Join our WhatsApp community below to receive your next steps and start your wealth-building journey.</p>
+        <a class="wa-btn" href="https://wa.me/2347071471560" target="_blank">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Join WhatsApp Community
+        </a>
+        <p style="margin-top:12px; font-size:12px; color:#aaa;">Inside the community, you'll receive structured guidance on your next steps.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Perfection Real Estate Group of Companies Ltd<br>
+    <a href="https://drniyiadeleye.com" target="_blank">drniyiadeleye.com</a> &nbsp;·&nbsp;
+    <a href="https://www.perfectionrealestategroup.com" target="_blank">perfectionrealestategroup.com</a><br>
+    WhatsApp: <a href="https://wa.me/2347071471560" target="_blank">+234 707 147 1560</a></p>
+  </div>
+
+</div>
+
+<script>
+function handleSubmit() {
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var location = document.getElementById('f-location').value.trim();
+  var consent = document.getElementById('f-consent').checked;
+  if (!name || !phone || !email || !location) {
+    alert('Please fill in all required fields (name, phone, email, location).');
+    return;
+  }
+  if (!consent) {
+    alert('Please agree to be contacted before submitting.');
+    return;
+  }
+  document.getElementById('the-form').style.display = 'none';
+  document.getElementById('success-box').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
